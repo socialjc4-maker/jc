@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_email'])) {
+    header('Location: sign-in.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -5,47 +12,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>J-C-Social Media Analyse & Tracking Tool</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="shortcut icon" href="../favicon/favicon.ico" type="image/x-icon">
 </head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="logo">
-                <i class="fas fa-chart-line"></i>
+                <img src="../favicon/favicon-32x32.png" alt="J&C Social Analysé Logo">
                 <span>J&C Social Analysé</span>
             </div>
             <div class="header-actions">
-                <i class="fas fa-search search-icon"></i>
-                <div class="user-avatar">A</div>
+                <button class="search-toggle" id="searchToggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="search-container" id="searchContainer">
+                    <input type="text" class="search-input" placeholder="Suche nach Profilen, Plattformen oder Keywords" id="searchInput" name="search" aria-label="Suche">
+                    <button class="search-close" id="searchClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <button class="user-menu-toggle" id="userMenuToggle">
+                    <div class="user-avatar"><?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?></div>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" class="dropdown-item">Profil</a>
+                    <a href="#" class="dropdown-item">Einstellungen</a>
+                    <a href="#" class="dropdown-item">Benachrichtigungen</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="logout.php" class="dropdown-item logout">Abmelden</a>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Platform Navigation -->
+    <!-- Statische Hauptnavigation -->
     <nav class="platform-nav">
         <div class="container">
-            <div class="platform-tabs" id="platformTabs">
-                <button data-platform="all" class="platform-tab active">
-                    <i class="fas fa-home"></i> Alle Plattformen
-                </button>
-                <button data-platform="facebook" class="platform-tab">
-                    <span class="platform-badge facebook">F</span> Facebook
-                </button>
-                <button data-platform="instagram" class="platform-tab">
-                    <span class="platform-badge instagram">I</span> Instagram
-                </button>
-                <button data-platform="tiktok" class="platform-tab">
-                    <span class="platform-badge tiktok">T</span> TikTok
-                </button>
-                <button data-platform="pinterest" class="platform-tab">
-                    <span class="platform-badge pinterest">P</span> Pinterest
-                </button>
-                <button data-platform="tumblr" class="platform-tab">
-                    <span class="platform-badge tumblr">T</span> Tumblr
-                </button>
-            </div>
+            <ul class="platform-tabs">
+                <li><a href="#" class="platform-tab active" data-platform="all"><i class="fas fa-home"></i> Alle Plattformen</a></li>
+                <li><a href="#" class="platform-tab" data-platform="facebook"><span class="platform-badge facebook">F</span> Facebook</a></li>
+                <li><a href="#" class="platform-tab" data-platform="instagram"><span class="platform-badge instagram">I</span> Instagram</a></li>
+                <li><a href="#" class="platform-tab" data-platform="tiktok"><span class="platform-badge tiktok">T</span> TikTok</a></li>
+                <li><a href="#" class="platform-tab" data-platform="youtube"><span class="platform-badge youtube"><i class="fab fa-youtube"></i></span> YouTube</a></li>
+                <li><a href="#" class="platform-tab" data-platform="twitter"><span class="platform-badge twitter"><i class="fab fa-twitter"></i></span> Twitter/X</a></li>
+                <li><a href="#" class="platform-tab" data-platform="linkedin"><span class="platform-badge linkedin"><i class="fab fa-linkedin"></i></span> LinkedIn</a></li>
+                <li><a href="#" class="platform-tab" data-platform="pinterest"><span class="platform-badge pinterest">P</span> Pinterest</a></li>
+                <li><a href="#" class="platform-tab" data-platform="tumblr"><span class="platform-badge tumblr">T</span> Tumblr</a></li>
+            </ul>
         </div>
     </nav>
 
@@ -54,8 +69,9 @@
         <div class="container">
             <div class="category-tabs" id="categoryTabs">
                 <button data-category="profil" class="category-tab active">Profil</button>
-                <button data-category="beitrag" class="category-tab">Beitrag</button>
+                <button data-category="beitrag" class="category-tab">Beiträge</button>
                 <button data-category="kommentare" class="category-tab">Kommentare</button>
+                <button data-category="spezial" class="category-tab">Spezialfunktionen</button>
                 <button data-category="textanalyse" class="category-tab">Textanalyse</button>
             </div>
         </div>
@@ -125,7 +141,7 @@
                 <div class="analysis-tool">
                     <h3>Textanalyse Werkzeug</h3>
                     <p>Analysieren Sie beliebige Texte auf Stimmung und Tonfall</p>
-                    <textarea id="textToAnalyze" placeholder="Geben Sie einen Text ein, um die Stimmung zu analysieren..."></textarea>
+                    <textarea id="textToAnalyze" name="text" placeholder="Geben Sie einen Text ein, um die Stimmung zu analysieren..." aria-label="Text zur Analyse"></textarea>
                     <div class="text-analyze-btns">
                         <button id="analyzeBtn" class="btn-primary">Text analysieren</button>
                     </div>
@@ -160,7 +176,7 @@
         <div class="container">
             <div class="footer-content">
                         <div class="footer-logo">
-                            <i class="fas fa-chart-line"></i>
+                            <img src="../favicon/favicon-32x32.png" alt="J&C Social Analysé Logo">
                             <span>J&C Social Analysé</span>
                         </div>
                             <p>All rights reserved. © 2025 J-C Development<br>
@@ -170,6 +186,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body>
 </html>

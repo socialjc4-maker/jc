@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>J-C-Social Media Analyse & Tracking Tool</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <i class="fas fa-chart-line"></i>
+                <img src="favicon/favicon-32x32.png" alt="J&C Social Analysé Logo">
                 <span>J&C Admin Dashboard</span>
             </div>
             <div class="header-actions">
@@ -351,7 +351,7 @@
         <div class="container">
                 <div class="footer-content">
                     <div class="footer-logo">
-                        <i class="fas fa-chart-line"></i>
+                        <img src="favicon/favicon-32x32.png" alt="J&C Social Analysé Logo">
                         <span>J&C Social Analysé</span>
                     </div>
                     <p>All rights reserved. © 2025 J-C Development<br>
@@ -360,6 +360,6 @@
         </div>
     </footer>
 
-    <script src="script1.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body>
 </html>
